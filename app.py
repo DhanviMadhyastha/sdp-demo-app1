@@ -1,11 +1,12 @@
-cat << 'EOF' > app.py
 from flask import Flask
+import os
+import random
 
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Hello from sdp-demo-app1!"
+    return "Hello from my branch!"
 
 @app.route("/table2")
 def table_of_two():
@@ -13,5 +14,4 @@ def table_of_two():
     return "<br>".join(lines)
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
-EOF
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", 5000)))
